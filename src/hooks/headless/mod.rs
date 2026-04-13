@@ -1,0 +1,43 @@
+//! Headless behavior hooks — unstyled logic for UI components.
+
+pub mod accordion;
+pub mod calendar;
+pub mod cell_edit;
+pub mod chat_input;
+pub mod use_collapsible_behavior;
+pub mod use_data_grid_behavior;
+pub mod use_dialog_behavior;
+pub mod use_form_behavior;
+pub mod use_list_behavior;
+pub mod use_menu_behavior;
+pub mod use_paginator_behavior;
+pub mod use_select_behavior;
+pub mod use_stepper_behavior;
+pub mod use_table_behavior;
+pub mod use_tabs_behavior;
+pub mod use_text_area_behavior;
+pub mod use_text_input_behavior;
+pub mod use_toast_behavior;
+pub mod use_tree_behavior;
+pub mod use_virtual_list_behavior;
+
+pub use accordion::AccordionBehavior;
+pub use calendar::CalendarBehavior;
+pub use cell_edit::{handle_cell_edit, CellEditAction, CellEditState};
+pub use chat_input::ChatInputBehavior;
+pub use use_collapsible_behavior::CollapsibleBehavior;
+pub use use_data_grid_behavior::DataGridBehavior;
+pub use use_dialog_behavior::DialogBehavior;
+pub use use_form_behavior::FormBehavior;
+pub use use_list_behavior::ListBehavior;
+pub use use_menu_behavior::MenuBehavior;
+pub use use_paginator_behavior::PaginatorBehavior;
+pub use use_select_behavior::SelectBehavior;
+pub use use_stepper_behavior::StepperBehavior;
+pub use use_table_behavior::TableBehavior;
+pub use use_tabs_behavior::TabsBehavior;
+pub use use_text_area_behavior::TextAreaBehavior;
+pub use use_text_input_behavior::TextInputBehavior;
+pub use use_toast_behavior::ToastBehavior;
+pub use use_tree_behavior::TreeBehavior;
+pub use use_virtual_list_behavior::VirtualListBehavior;
