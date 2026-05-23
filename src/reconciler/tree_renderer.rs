@@ -41,22 +41,20 @@ pub fn paint_tree(
     let clip = ClipRect::full(width, height);
     let mut overlays: Vec<&RenderNode> = Vec::new();
 
-    for child in &root.children {
-        if child.tag == TAG_OVERLAY {
-            overlays.push(child);
-        } else {
-            collect_overlays_from_tree(child, &mut overlays);
-            paint_element(
-                &mut buffer,
-                child,
-                &clip,
-                0,
-                0,
-                &mut ctx,
-                false,
-                DEFAULT_COLOR,
-            );
-        }
+    if root.tag == TAG_OVERLAY {
+        overlays.push(root);
+    } else {
+        collect_overlays_from_tree(root, &mut overlays);
+        paint_element(
+            &mut buffer,
+            root,
+            &clip,
+            0,
+            0,
+            &mut ctx,
+            false,
+            DEFAULT_COLOR,
+        );
     }
 
     overlays.sort_by(|a, b| {
@@ -305,7 +303,9 @@ fn paint_element(
             ctx,
             inherited_bg,
         ),
-        TAG_TEXT => paint_text_element(buffer, element, x, y, lw, clip, ctx, inherited_bg),
+        TAG_TEXT | "__text" | "#text" => {
+            paint_text_element(buffer, element, x, y, lw, clip, ctx, inherited_bg)
+        }
         TAG_SCROLL_VIEW => paint_scroll_view_element(
             buffer,
             element,

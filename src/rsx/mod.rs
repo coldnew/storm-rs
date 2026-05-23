@@ -68,7 +68,7 @@ fn set_measure_text(
     node: &crate::reconciler::types::RenderNode,
     layout: &mut crate::layout::LayoutNode,
 ) {
-    if node.tag == "text" || node.tag == "#text" {
+    if node.tag == "text" || node.tag == "#text" || node.tag == "__text" {
         let text = node
             .props
             .get("text")

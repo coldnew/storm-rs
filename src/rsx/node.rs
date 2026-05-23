@@ -85,8 +85,8 @@ impl RsxNode {
     }
 
     /// Set a string property.
-    pub fn set_prop(mut self, key: &str, value: &str) -> Self {
-        self.props.insert(key.to_string(), value.to_string());
+    pub fn set_prop(mut self, key: &str, value: impl Into<String>) -> Self {
+        self.props.insert(key.to_string(), value.into());
         self
     }
 
@@ -268,8 +268,9 @@ mod tests {
             .set_prop("bold", "true")
             .add_child(RsxNode::text("Simple text"));
         let output = crate::rsx::render_rsx(&tree, 40, 5);
-        // Debug: if output is empty, the issue is in the pipeline
-        // For now, just verify it doesn't panic
-        let _ = output;
+        assert!(
+            !output.is_empty(),
+            "render_rsx should produce non-empty output for simple text"
+        );
     }
 }
